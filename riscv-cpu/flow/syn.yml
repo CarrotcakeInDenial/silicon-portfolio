@@ -1,0 +1,42 @@
+# Specify Global Variables
+# clockPeriod: &CLK_PERIOD "20.0ns"
+clockPeriod: &CLK_PERIOD "45.0ns"
+clockPeriodby5: &CLK_PERIOD_BY_5 "9.0" # used for pin delays, update accordingly
+verilogSrc: &VERILOG_SRC
+  - "src/ALU.v"
+  - "src/ALUdec.v"
+  - "src/BranchComp.v"
+  - "src/BranchLogic.v"
+  - "src/Cache.v"
+  # - "src/ExtMemModel.v"
+  - "src/Immdec.v"
+  - "src/ImmGen.v"
+  - "src/Instrdec.v"
+  - "src/Instrdec.v"
+  - "src/Memory151.v"
+  # - "src/no_cache_mem.v"
+  - "src/PartialLoad.v"
+  - "src/PartialStore.v"
+  - "src/RegFile.v"
+  - "src/riscv_arbiter.v"
+  - "src/riscv_top.v"
+  - "src/Riscv151_control.v"
+  - "src/Riscv151_datapath.v"
+  - "src/Riscv151.v"
+  # Add more source files here if you need
+
+
+# Specify clock signals
+vlsi.inputs.clocks: [
+  {name: "clk", period: *CLK_PERIOD, uncertainty: "0.1ns"}
+]
+
+# Input delays match INPUT_DELAY parameter in riscv_test_harness.v
+vlsi.inputs.delays: [
+  {name: "mem*", clock: "clk", direction: "input", delay: *CLK_PERIOD_BY_5}
+]
+
+# Synthesis Constraints
+synthesis.inputs:
+  top_module: "riscv_top"
+  input_files: *VERILOG_SRC

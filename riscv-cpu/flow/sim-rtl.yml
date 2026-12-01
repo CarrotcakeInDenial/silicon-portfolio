@@ -1,0 +1,67 @@
+# Specify Global Variables
+simClockPeriod : &SIM_CLK_PERIOD "CLOCK_PERIOD=20.00"
+simOptions: &SIM_OPTIONS
+  - "-notice"
+  - "-line"
+  - "+lint=all,noVCDE,noONGS,noUI"
+  - "+warn=noTMR"
+  - "-error=PCWM-L"
+  - "+v2k"
+  - "-debug"
+  - "+vcs+lic+wait"
+  - "+vcs+initreg+random"
+  # - "+define+no_cache_mem"
+  - "+rad"
+  - "-quiet"
+  - "+define+DEBUG"
+  - "+incdir+../../src"
+  - "-sverilog"
+
+simVerilogSrc: &SIM_VERILOG_SRC
+  - "src/ALU.v"
+  - "src/ALUdec.v"
+  - "src/ALUTestbench.v"
+  - "src/ALUTestVectorTestbench.v"
+  - "src/BranchComp.v"
+  - "src/BranchLogic.v"
+  - "src/Cache.v"
+  - "src/ExtMemModel.v"
+  - "src/Immdec.v"
+  - "src/ImmGen.v"
+  - "src/Instrdec.v"
+  - "src/Instrdec.v"
+  - "src/Memory151.v"
+  - "src/no_cache_mem.v"
+  - "src/PartialLoad.v"
+  - "src/PartialLoadVectorTestbench.v"
+  - "src/PartialStore.v"
+  - "src/PartialStoreVectorTestbench.v"
+  - "src/RegFile.v"
+  - "src/RegFileTestbench.v"
+  - "src/riscv_arbiter.v"
+  - "src/riscv_test_harness.v"
+  - "src/riscv_top.v"
+  - "src/Riscv151_control.v"
+  - "src/Riscv151_datapath.v"
+  - "src/Riscv151.v"
+
+  # Add more files here if you need
+
+#tb_name: &TB_NAME "ALUTestbench"
+#tb_name: &TB_NAME "ALUTestVectorTestbench"
+#tb_name: &TB_NAME "RegFileTestbench"
+tb_name: &TB_NAME "rocketTestHarness"
+#tb_name: &TB_NAME "PartialLoadVectorTestbench"
+#tb_name: &TB_NAME "PartialStoreVectorTestbench"
+
+# RTL Simulation Variables
+sim.inputs:
+  input_files: *SIM_VERILOG_SRC
+  timescale:   "1ns/1ps"
+  options:     *SIM_OPTIONS
+  top_module:  *TB_NAME
+  tb_name:     *TB_NAME
+  defines: 
+    - *SIM_CLK_PERIOD
+  execute_sim: false
+
