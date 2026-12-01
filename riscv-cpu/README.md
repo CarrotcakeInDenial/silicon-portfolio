@@ -7,7 +7,7 @@ Report: [RISC-V_Processor_Design_Report.pdf](RISC-V_Processor_Design_Report.pdf)
 ## Design
 - 3-stage RISC-V CPU in Verilog/SystemVerilog with stall and forwarding logic for data and control hazards
 - 4 KiB direct-mapped, write-back cache designed as an FSM (Idle, Cache, Read, Write) using the SkyWater 130nm SRAM library
-- Testbenches and Python test vector generators for the ALU, register file, partial load and partial store
+- Verified modules with unit testbenches and generated test vectors
 - Synthesis and P&R with Cadence Genus and Innovus through Hammer
 
 ## Results
@@ -27,4 +27,4 @@ After P&R, the critical path ran from the ICache to the DCache through stage 2, 
 - `tests/`: test vector generators, assembly test setup and C benchmarks
 - `flow/`: Hammer configs for synthesis, P&R and simulation
 
-The test harness, memory models, arbiter, header files, testbench templates, benchmarks and flow templates were provided by the course. Flow files point to Berkeley instructional server paths.
+The test harness, memory models, arbiter, header files, testbenches, test vector generators, benchmarks and flow templates were provided by the course. Flow files point to Berkeley instructional server paths.
