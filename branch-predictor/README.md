@@ -1,7 +1,7 @@
 # Branch Predictor Design
 
-CS 152 Lab 3 open-ended portion, UC Berkeley (Prof. Sophia Shao)
-Team: SooHyuk Cho, Brandon Tran, Daniel Chang
+CS 152 Lab 3 open-ended portion, UC Berkeley (Prof. Sophia Shao)  
+Team: SooHyuk Cho, Brandon Tran, Daniel Chang  
 Report: [Branch_Predictor_Study.pdf](Branch_Predictor_Study.pdf)
 
 - Implemented tournament, gshare, gshare + bimodal and perceptron branch predictors

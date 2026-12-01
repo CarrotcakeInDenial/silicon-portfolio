@@ -1,7 +1,8 @@
 # Hammer Top-Down Hierarchical Flow
 
-Undergraduate research, Berkeley Wireless Research Center (2023)
-Mentor: Harrison Liew, Prof. Borivoje Nikolić
+Undergraduate research, Berkeley Wireless Research Center (2023)  
+Mentor: Harrison Liew  
+Advisor: Prof. Borivoje Nikolić  
 Report: [Hammer_Top_Down_Hierarchical_Flow.pdf](Hammer_Top_Down_Hierarchical_Flow.pdf)
 
 [Hammer](https://github.com/ucb-bar/hammer) is BWRC's framework for building digital VLSI flows. It supported a bottom-up hierarchical flow. This project added a top-down flow, which partitions the design from the top level down to each partition.
